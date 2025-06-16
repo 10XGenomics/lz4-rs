@@ -26,7 +26,7 @@ fn run() -> Result<(), Box<dyn Error>> {
 
     let target = get_from_env("TARGET")?;
     if target.contains("riscv64") {
-        // riscv64 require explict on G/I/E
+        // riscv64 require explicit on G/I/E
         compiler.flag("-march=rv64g");
     }
     if target.contains("windows") {
