@@ -7,22 +7,13 @@ extern crate libc;
 )))]
 pub use libc::{c_char, c_int, c_uint, c_ulonglong, c_void, size_t};
 
-#[cfg(all(
-    target_arch = "wasm32",
-    not(any(target_env = "wasi", target_os = "wasi"))
-))]
+#[cfg(target_arch = "wasm32")]
 extern crate alloc;
 
-#[cfg(all(
-    target_arch = "wasm32",
-    not(any(target_env = "wasi", target_os = "wasi"))
-))]
+#[cfg(target_arch = "wasm32")]
 mod wasm_shim;
 
-#[cfg(all(
-    target_arch = "wasm32",
-    not(any(target_env = "wasi", target_os = "wasi"))
-))]
+#[cfg(target_arch = "wasm32")]
 extern crate std;
 
 #[cfg(all(
